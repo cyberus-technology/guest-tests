@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - uses: DeterminateSystems/magic-nix-cache-action@main
       - run: nix flake check
 
@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - uses: DeterminateSystems/magic-nix-cache-action@main
       - run: nix develop . --command bash -c "echo hi"
 
@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - uses: DeterminateSystems/magic-nix-cache-action@main
       - name: "Test run: hello-world, efi, qemu"
         run: nix build .#guest-tests
@@ -85,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: "Test run: hello-world, efi, qemu"
         run: |
           nix-build -A testRuns.qemu.kvm.efi.hello-world
